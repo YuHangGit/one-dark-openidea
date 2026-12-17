@@ -1,0 +1,35 @@
+name: Verify signed theme
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test palettes
+        run: python3 tests/check.py
+      - name: Verify OpenIDEA CLI download
+        run: |
+          curl -fsSL --retry 3 https://github.com/l0ng-ai/openidea/releases/download/v0.1.60/openidea-plugin-linux-x86_64.gz -o "$RUNNER_TEMP/cli.gz"
+          echo "53625d2445b8737127d0f80c924d060c8e2700707df0242456b0ae20abf4a809  $RUNNER_TEMP/cli.gz" | sha256sum --check -
+          gzip -dc "$RUNNER_TEMP/cli.gz" > "$RUNNER_TEMP/openidea-plugin"
+          chmod +x "$RUNNER_TEMP/openidea-plugin"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Build and verify with the OpenIDEA CLI
+        run: |
+          openidea-plugin check .
+          mkdir -p dist
+          openidea-plugin pack . --out dist/yuhanggit.one-dark-1.0.0.oiplugin
+          python3 tests/attach_signature.py
+          openidea-plugin check dist/*.oiplugin
+          openidea-plugin index dist
+          sha256sum dist/*.oiplugin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: one-dark-openidea
+          path: dist/*.oiplugin
+          if-no-files-found: error

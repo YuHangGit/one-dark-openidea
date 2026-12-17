@@ -1,0 +1,31 @@
+id = "yuhanggit.one-dark"
+name = "One Dark for OpenIDEA"
+version = "1.0.0"
+description = "Unofficial port of Mark Skelton's One Dark Theme 6.2.5. Includes One Dark, Islands, Vivid, Vivid Islands and Custom with green comments."
+authors = ["YuHangGit (OpenIDEA port)", "Mark Skelton (original One Dark theme)"]
+license = "ISC"
+homepage = "https://github.com/YuHangGit/one-dark-openidea"
+categories = ["themes"]
+icon = "icon.svg"
+change-notes = "Initial release with five dark themes and matching editor schemes."
+engines.openidea = "^1.2"
+
+[[contributes.themes]]
+path = "themes/one-dark.theme.json"
+editor-scheme = "themes/one-dark.scheme.json"
+
+[[contributes.themes]]
+path = "themes/one-dark-islands.theme.json"
+editor-scheme = "themes/one-dark-islands.scheme.json"
+
+[[contributes.themes]]
+path = "themes/one-dark-vivid.theme.json"
+editor-scheme = "themes/one-dark-vivid.scheme.json"
+
+[[contributes.themes]]
+path = "themes/one-dark-vivid-islands.theme.json"
+editor-scheme = "themes/one-dark-vivid-islands.scheme.json"
+
+[[contributes.themes]]
+path = "themes/one-dark-custom.theme.json"
+editor-scheme = "themes/one-dark-custom.scheme.json"
